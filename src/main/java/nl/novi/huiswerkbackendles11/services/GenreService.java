@@ -1,6 +1,6 @@
-package nl.novi.huiswerkbackendles10.services;
+package nl.novi.huiswerkbackendles11.services;
 
-import nl.novi.huiswerkbackendles10.entities.Genre;
+import nl.novi.huiswerkbackendles11.entities.GenreEntity;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -21,10 +21,10 @@ import java.util.List;
 public class GenreService {
 
 
-    private final ArrayList<Genre> genreRepository;
+    private final ArrayList<GenreEntity> genreEntityRepository;
 
     public GenreService() {
-        genreRepository = new ArrayList<>();
+        genreEntityRepository = new ArrayList<>();
     }
 
     /**
@@ -32,8 +32,8 @@ public class GenreService {
      * Als de mock-database leeg is, wordt een lege lijst gertourneerd.
      * @return
      */
-    public List<Genre> findAllGenres() {
-        return genreRepository;
+    public List<GenreEntity> findAllGenres() {
+        return genreEntityRepository;
     }
 
     /**
@@ -42,33 +42,33 @@ public class GenreService {
      * @param id
      * @return
      */
-    public Genre findGenreById(Long id) {
-        return genreRepository.stream().filter(g -> g.getId().equals(id)).findFirst().orElseThrow(()->new IndexOutOfBoundsException("Genre met ID " + id + " niet gevonden"));
+    public GenreEntity findGenreById(Long id) {
+        return genreEntityRepository.stream().filter(g -> g.getId().equals(id)).findFirst().orElseThrow(()->new IndexOutOfBoundsException("Genre met ID " + id + " niet gevonden"));
     }
 
     /**
      * Slaat een nieuw Genre-record op in de mock-database en maakt daarbij een uniek ID aan voor het object.
-     * @param genre Het te creëren en op te slaan genre. Moet niet `null` zijn.
+     * @param genreEntity Het te creëren en op te slaan genre. Moet niet `null` zijn.
      * @return Het opgeslagen Genre-object met het toegekende id.
      */
-    public Genre createGenre(Genre genre) {
-        genre.setId(findNextId(genreRepository));
-        genreRepository.add(genre);
-        return genre;
+    public GenreEntity createGenre(GenreEntity genreEntity) {
+        genreEntity.setId(findNextId(genreEntityRepository));
+        genreEntityRepository.add(genreEntity);
+        return genreEntity;
 
     }
 
     /**
      * Update een bestaande Genre-record uit de mock-database op basis van het id.
      * @param id
-     * @param genreInput
+     * @param genreEntityInput
      * @return
      */
-    public Genre updateGenre(Long id, Genre genreInput){
-        Genre existingGenreEntity = findGenreById(id);
+    public GenreEntity updateGenre(Long id, GenreEntity genreEntityInput){
+        GenreEntity existingGenreEntityEntity = findGenreById(id);
 
-        existingGenreEntity.setName(genreInput.getName());
-        existingGenreEntity.setDescription(genreInput.getDescription());
+        existingGenreEntityEntity.setName(genreEntityInput.getName());
+        existingGenreEntityEntity.setDescription(genreEntityInput.getDescription());
     }
 
     /**
@@ -77,8 +77,8 @@ public class GenreService {
      */
     public void deleteGenre(Long id) {
         try{
-            Genre existingGenreEntity = findGenreById(id);
-            genreRepository.remove(existingGenreEntity);
+            GenreEntity existingGenreEntityEntity = findGenreById(id);
+            genreEntityRepository.remove(existingGenreEntityEntity);
         } catch (IndexOutOfBoundsException _) {
         }
 
@@ -88,12 +88,12 @@ public class GenreService {
      * Een database maakt automatisch de volgende, unieke Primary Key voor je.
      * Deze helper-methode bootst die functionaliteit na in de ArrayList.
      */
-    private Long findNextId(ArrayList<Genre> genreRepository) {
+    private Long findNextId(ArrayList<GenreEntity> genreEntityRepository) {
         Long highest = 0L;
-        if(!genreRepository.isEmpty()){
-            for(Genre genre : genreRepository){
-                if(genre.getId() > highest){
-                    highest = genre.getId();
+        if(!genreEntityRepository.isEmpty()){
+            for(GenreEntity genreEntity : genreEntityRepository){
+                if(genreEntity.getId() > highest){
+                    highest = genreEntity.getId();
                 }
             }
         }

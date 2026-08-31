@@ -1,4 +1,4 @@
-package nl.novi.huiswerkbackendles10;
+package nl.novi.huiswerkbackendles11;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

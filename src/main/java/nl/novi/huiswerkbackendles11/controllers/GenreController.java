@@ -1,7 +1,7 @@
-package nl.novi.huiswerkbackendles10.controllers;
+package nl.novi.huiswerkbackendles11.controllers;
 
-import nl.novi.huiswerkbackendles10.entities.Genre;
-import nl.novi.huiswerkbackendles10.services.GenreService;
+import nl.novi.huiswerkbackendles11.entities.GenreEntity;
+import nl.novi.huiswerkbackendles11.services.GenreService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -17,23 +17,23 @@ public class GenreController {
     }
 
     @GetMapping
-    public List<Genre> findAllGenres() {
+    public List<GenreEntity> findAllGenres() {
         return genreService.findAllGenres();
     }
 
     @GetMapping("/{id}")
-    public Genre findGenreById(@PathVariable Long id) {
+    public GenreEntity findGenreById(@PathVariable Long id) {
         return genreService.findGenreById(id);
     }
 
     @PostMapping
-    public Genre createGenre(@RequestBody Genre genre) {
-        return genreService.createGenre(genre);
+    public GenreEntity createGenre(@RequestBody GenreEntity genreEntity) {
+        return genreService.createGenre(genreEntity);
     }
 
     @PutMapping("/{id}")
-    public Genre updateGenre(@PathVariable Long id, @RequestBody Genre genre) {
-        return genreService.updateGenre(id, genre);
+    public GenreEntity updateGenre(@PathVariable Long id, @RequestBody GenreEntity genreEntity) {
+        return genreService.updateGenre(id, genreEntity);
     }
 
     @DeleteMapping("/{id}")
