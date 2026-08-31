@@ -1,4 +1,7 @@
 package nl.novi.huiswerkbackendles11.repositories;
 
-public interface PublisherRepository {
+import nl.novi.huiswerkbackendles11.entities.PublisherEntity;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface PublisherRepository extends JpaRepository<PublisherEntity, Long> {
 }

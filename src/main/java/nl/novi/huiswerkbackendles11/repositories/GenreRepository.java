@@ -1,4 +1,7 @@
 package nl.novi.huiswerkbackendles11.repositories;
 
-public interface GenreRepository {
+import nl.novi.huiswerkbackendles11.entities.GenreEntity;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface GenreRepository extends JpaRepository<GenreEntity, Long> {
 }
